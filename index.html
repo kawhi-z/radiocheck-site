@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadioCheck — Practice ATC at Your Real Home Airport</title>
+  <meta name="description" content="Kill mic fright before you pay $220/hr in the cockpit. Real US airports, authentic VHF static & squelch, Salty ATC curveballs, and instant FAA AIM grading on iOS." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-name">RADIOCHECK</span>
+        <span class="tag">iOS BETA</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#airport-check">Check Your Airport</a>
+        <a href="#quiz">1-Call Test</a>
+        <a href="#pricing">Founding Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">10,141 REAL US AIRPORTS · NATIVE iOS VHF DSP</p>
+        <h1>Kill Mic Fright at <span class="amber">Your Real Home Airport</span> — Before Paying $220/hr in the Plane.</h1>
+        <p class="lead">
+          Stop drilling generic canned scripts that reject natural phrasing. Type your real ICAO (<strong>KPAO, KVNY, KDVT, KPDK...</strong>), talk to a realistic fast-talking controller with authentic VHF static &amp; squelch, and get instant <strong>FAA AIM Chapter 4</strong> debriefs.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#pricing" class="btn btn-primary" data-intent="founding_pass_49">Lock Founding 90-Day Pass ($49)</a>
+          <button id="playVhfDemo" class="btn btn-ghost" type="button">▶ Hear Real VHF Squelch Demo</button>
+        </div>
+        <p class="microcopy" id="vhfStatus">Native CoreAudio 320–3000Hz VHF bandpass · Works hands-free over Car Bluetooth while commuting.</p>
+      </div>
+
+      <!-- MOCK COCKPIT WIDGET -->
+      <div class="cockpit-card" aria-label="RadioCheck Live Cockpit Preview">
+        <div class="cockpit-row cockpit-top">
+          <div>
+            <div class="mini-label">COM1 ACTIVE <span class="pill pill-green" id="rxBadge">RX</span></div>
+            <div class="freq-big" id="previewFreq">118.600 MHz</div>
+            <div class="mini-sub" id="previewField">KPAO TOWER · RWY 31</div>
+          </div>
+          <div class="right-align">
+            <div class="mini-label">STBY / ATIS</div>
+            <div class="freq-stby" id="previewStby">135.275</div>
+            <div class="mini-amber">INFO BRAVO · 29.92</div>
+          </div>
+        </div>
+
+        <div class="transcript-box">
+          <div class="tx-line tx-atc">
+            <span class="speaker speaker-atc">ATC · SALTY BUSY MODE</span>
+            <p id="previewAtcLine">“Skyhawk 734SP, runway 31, taxi via Alpha, hold short runway 31, traffic on one-mile final — say intentions.”</p>
+          </div>
+          <div class="tx-line tx-pilot">
+            <span class="speaker speaker-pilot">YOU · 4-ELEMENT CHECK</span>
+            <p>“Taxi runway 31 via Alpha, hold short runway 31, Skyhawk 734SP.”</p>
+          </div>
+        </div>
+
+        <div class="score-strip">
+          <span class="pill pill-green">FAA AIM 4-3-18 PASS</span>
+          <span class="mono-dim">Latency: 620ms · Barge-In Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL AIRPORT LOOKUP -->
+    <section id="airport-check" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">ZERO GENERIC SCRIPTS</p>
+        <h2>Check If Your Home Airport Is Loaded</h2>
+        <p class="sub">Bundled offline inside the iOS app from public FAA / OurAirports data — real runways, elevations, Ground, Tower, and ATIS frequencies.</p>
+      </div>
+
+      <div class="airport-checker panel">
+        <div class="checker-controls">
+          <input id="airportInput" type="text" maxlength="20" placeholder="Type ICAO or city (e.g. KPAO, KVNY, KDVT, KPDK, KFRG)..." />
+          <div class="quick-chips" id="quickChips"></div>
+        </div>
+        <div id="airportResult" class="airport-result"></div>
+      </div>
+    </section>
+
+    <!-- 1-CALL INTERACTIVE HOLD-SHORT CHALLENGE -->
+    <section id="quiz" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">90% OF STUDENT PILOTS MISS THIS ON CHECKRIDE</p>
+        <h2>Take a 10-Second Live Readback Check</h2>
+      </div>
+
+      <div class="panel quiz-box">
+        <div class="quiz-prompt">
+          <span class="pill pill-amber">KPAO GROUND · 125.000 MHz</span>
+          <p class="atc-quote">“Skyhawk 734SP, Palo Alto Ground, Runway 31, taxi via Alpha, hold short of Runway 31 for departing traffic.”</p>
+          <p class="quiz-ask">Pick your readback:</p>
+        </div>
+
+        <div class="quiz-options" id="quizOptions">
+          <button class="quiz-opt" data-grade="fail" type="button">
+            <strong>A.</strong> “Roger, taxi via Alpha to 31, 734SP.”
+          </button>
+          <button class="quiz-opt" data-grade="warn" type="button">
+            <strong>B.</strong> “Runway 31 via Alpha, hold short.”
+          </button>
+          <button class="quiz-opt" data-grade="pass" type="button">
+            <strong>C.</strong> “Runway 31 via Alpha, hold short Runway 31, Skyhawk 734SP.”
+          </button>
+        </div>
+
+        <div id="quizFeedback" class="quiz-feedback hidden"></div>
+      </div>
+    </section>
+
+    <!-- WHY PILOTS SWITCH -->
+    <section class="section container">
+      <div class="grid-3">
+        <div class="panel feat">
+          <div class="feat-tag">01 · REAL AUDIO</div>
+          <h3>True VHF Static, Squelch &amp; Interruptions</h3>
+          <p>Built natively in CoreAudio—not a polite web chatbot. Practice cutting through static, cockpit prop noise, and fast controllers who say “no delay.”</p>
+        </div>
+        <div class="panel feat">
+          <div class="feat-tag">02 · DRIVE &amp; DRILL</div>
+          <h3>Hands-Free Car Bluetooth Mode</h3>
+          <p>Turn your 25-minute commute into daily chair-flying. On-device Voice Activity Detection strips cabin noise so you only use active speaking minutes.</p>
+        </div>
+        <div class="panel feat">
+          <div class="feat-tag">03 · FAIR GRADING</div>
+          <h3>Semantic FAA AIM Scoring</h3>
+          <p>No brittle word-for-word rejection. We grade what real controllers and DPEs care about: the 4 W’s plus mandatory hold-short, runway, altitude &amp; squawk readbacks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & FOUNDING PILOT WAITLIST -->
+    <section id="pricing" class="section container">
+      <div class="section-head">
+        <p class="eyebrow">FOUNDING PILOT EARLY ACCESS (LIMITED TO FIRST 100 PILOTS)</p>
+        <h2>Cheaper Than 15 Minutes of Cessna + CFI Rental</h2>
+        <p class="sub">No endless recurring subscription traps. Pay once for your entire Solo-to-Checkride season.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="panel price-card price-featured">
+          <div class="pill pill-amber">FOUNDING PILOT · 50% OFF</div>
+          <h3>90-Day Solo &amp; Checkride Pass</h3>
+          <div class="price-row">
+            <span class="strike">$99.99</span>
+            <span class="price-num">$49</span>
+            <span class="price-unit">one-time</span>
+          </div>
+          <ul>
+            <li>600 live AI VHF radio minutes (10 full hours)</li>
+            <li>All 10,141 US airports + custom local runway/ATIS</li>
+            <li>Salty Busy ATC curveballs + Hands-Free Car Mode</li>
+            <li>No auto-renewal — expires cleanly after 90 days</li>
+          </ul>
+          <button class="btn btn-primary full-width select-intent" data-intent="founding_pass_49" type="button">
+            Reserve $49 Founding Pass
+          </button>
+        </div>
+
+        <div class="panel price-card">
+          <div class="pill pill-cyan">TESTFLIGHT BETA</div>
+          <h3>Free First-Airport Beta Invite</h3>
+          <div class="price-row">
+            <span class="price-num">$0</span>
+            <span class="price-unit">iOS TestFlight</span>
+          </div>
+          <ul>
+            <li>Get immediate iOS TestFlight invite as slots open</li>
+            <li>Test your exact home airport Ground &amp; Tower free</li>
+            <li>Help shape local LOA &amp; IFR clearance scenarios</li>
+            <li>Option to upgrade later at standard $19.99/wk or $99 pass</li>
+          </ul>
+          <button class="btn btn-ghost full-width select-intent" data-intent="testflight_free" type="button">
+            Join Free iOS TestFlight
+          </button>
+        </div>
+      </div>
+
+      <!-- CAPTURE FORM -->
+      <form id="waitlistForm" class="panel waitlist-form">
+        <h3 id="formHeading">Claim Your Early Access &amp; Home Airport Setup</h3>
+        <div class="form-grid">
+          <label>
+            <span>Email Address</span>
+            <input id="emailInput" type="email" required placeholder="pilot@example.com" />
+          </label>
+          <label>
+            <span>Home Airport ICAO</span>
+            <input id="homeIcaoInput" type="text" required maxlength="6" value="KPAO" placeholder="KPAO" />
+          </label>
+          <label>
+            <span>Current Training Stage</span>
+            <select id="stageInput">
+              <option value="pre_solo">Pre-Solo Student Pilot</option>
+              <option value="ppl_checkride">PPL Checkride Prep</option>
+              <option value="ifr_rating">Instrument Rating (IFR)</option>
+              <option value="rusty_pilot">Rusty Pilot / Returning</option>
+              <option value="cfi">CFI / Flight School</option>
+            </select>
+          </label>
+        </div>
+        <input id="intentInput" type="hidden" value="founding_pass_49" />
+        <button id="submitBtn" class="btn btn-primary full-width" type="submit">Lock My Spot &amp; Send TestFlight Link →</button>
+        <p id="formMessage" class="form-msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p><strong>RadioCheck</strong> · Built by an iOS audio engineer &amp; aviation enthusiast.</p>
+    <p class="disclaimer">
+      Training aid only — not FAA-approved flight instruction and does not replace a Certified Flight Instructor (CFI) or official FAA AIM / Chart Supplements.
+      · <a href="./support.html">Support</a>
+      · <a href="./privacy.html">Privacy Policy</a>
+      · <a href="./terms.html">Terms of Use</a>
+    </p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
